@@ -1,0 +1,19 @@
+{
+  "name": "instagram-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "kv_namespaces": [
+    // Create it with: npx wrangler kv namespace create TOKENS
+    // then paste the id it prints here. Holds the refreshed Instagram tokens.
+    { "binding": "TOKENS", "id": "PASTE_KV_NAMESPACE_ID_HERE" }
+  ],
+  "triggers": {
+    // Every Monday 03:00 UTC: refresh the 60 day Instagram token.
+    "crons": ["0 3 * * 1"]
+  },
+  "vars": {
+    "IG_API_VERSION": "v25.0"
+  }
+  // Secrets (never commit these): IG_ACCESS_TOKEN, MCP_SECRET
+  // Set with: npx wrangler secret put IG_ACCESS_TOKEN
+}

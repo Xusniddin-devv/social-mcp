@@ -1,0 +1,24 @@
+{
+  "name": "telegram-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Your own MCP server that lets Claude read your Telegram chats and send messages you approve",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/src/index.js",
+    "start:local": "node --env-file=.env dist/src/index.js",
+    "login": "tsc && node dist/scripts/login.js",
+    "test": "tsc && node test/smoke.mjs"
+  },
+  "dependencies": {
+    "telegram": "2.26.22"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.3"
+  }
+}

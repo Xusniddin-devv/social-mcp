@@ -1,0 +1,10 @@
+# Copy to .dev.vars for local testing with `npm run dev`. Never commit .dev.vars.
+MCP_SECRET=make_one_with_openssl_rand_hex_32
+# OAuth 1.0a (recommended): all four from the Keys and tokens page of your X app
+X_API_KEY=
+X_API_SECRET=
+X_ACCESS_TOKEN=
+X_ACCESS_TOKEN_SECRET=
+# OAuth 2.0 (only if you skip the four above)
+X_CLIENT_ID=
+X_CLIENT_SECRET=

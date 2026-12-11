@@ -1,0 +1,16 @@
+# Always on setup: the connector plus a Cloudflare Tunnel that gives it a
+# public https address without opening any port on the machine.
+# Needs a .env file next to this one (see .env.example), including TUNNEL_TOKEN.
+services:
+  telegram-mcp:
+    build: .
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8787"
+    restart: unless-stopped
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN}
+    depends_on: [telegram-mcp]
+    restart: unless-stopped

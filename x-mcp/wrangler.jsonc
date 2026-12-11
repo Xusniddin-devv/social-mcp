@@ -1,0 +1,18 @@
+{
+  "name": "x-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "kv_namespaces": [
+    // Create it with: npx wrangler kv namespace create STORE
+    // then paste the id it prints here. Holds drafts and, for OAuth 2.0, tokens.
+    { "binding": "STORE", "id": "PASTE_KV_NAMESPACE_ID_HERE" }
+  ],
+  "vars": {
+    // 280 for a normal account. With X Premium you can raise it (up to 25000).
+    "MAX_POST_LENGTH": "280"
+  }
+  // Secrets (never commit these), set with: npx wrangler secret put NAME
+  //   MCP_SECRET                      always
+  //   OAuth 1.0a (recommended):       X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET
+  //   OAuth 2.0 (alternative):        X_CLIENT_ID, X_CLIENT_SECRET
+}

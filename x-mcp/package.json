@@ -1,0 +1,19 @@
+{
+  "name": "x-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Your own MCP server that lets Claude draft and publish posts on X",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "esbuild src/index.ts src/auth.ts --bundle --format=esm --platform=neutral --outdir=dist --out-extension:.js=.mjs && node test/smoke.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.170.0"
+  }
+}
